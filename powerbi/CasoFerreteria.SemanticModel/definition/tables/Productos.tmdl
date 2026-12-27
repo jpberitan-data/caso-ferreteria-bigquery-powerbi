@@ -1,0 +1,39 @@
+table Productos
+	lineageTag: 4e3f96cf-443e-5dd4-9b0d-e51097886fb1
+
+	column 'cod_producto'
+		dataType: string
+		lineageTag: 76d079ff-800c-570a-a0ed-c7f7857e9a33
+		summarizeBy: none
+		sourceColumn: cod_producto
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'producto'
+		dataType: string
+		lineageTag: ee41ce78-6df4-5af7-9a03-5c69adde1192
+		summarizeBy: none
+		sourceColumn: producto
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'familia'
+		dataType: string
+		lineageTag: c3d92820-6c16-5577-8fc4-d2ad1a11edaf
+		summarizeBy: none
+		sourceColumn: familia
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Productos = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(CarpetaDatos & "productos.csv"), [Delimiter = ",", Columns = 3, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"cod_producto", type text}, {"producto", type text}, {"familia", type text}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,12 @@
+relationship 8e8c5a57-fed2-54ac-969e-4bb4b5eab447
+	fromColumn: Ventas.fecha
+	toColumn: Calendario.Date
+
+relationship 78267619-52cc-5bf5-8bea-5c8b25db8928
+	fromColumn: Ventas.cod_producto
+	toColumn: Productos.cod_producto
+
+relationship 9ebb837b-3bba-59b2-a94e-00c3a63c8255
+	fromColumn: Ventas.cod_cliente
+	toColumn: Clientes.cod_cliente
+

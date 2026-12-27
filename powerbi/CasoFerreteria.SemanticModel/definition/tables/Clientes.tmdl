@@ -1,0 +1,39 @@
+table Clientes
+	lineageTag: 1c8329d9-4ea1-5a6a-a207-117ae29edaea
+
+	column 'cod_cliente'
+		dataType: string
+		lineageTag: cd760377-e6f1-567c-ad73-9ef443704007
+		summarizeBy: none
+		sourceColumn: cod_cliente
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'cliente'
+		dataType: string
+		lineageTag: 2a588eeb-8da3-5df3-a3b0-461da1487290
+		summarizeBy: none
+		sourceColumn: cliente
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'rubro'
+		dataType: string
+		lineageTag: cbb2ec0d-ff7d-50a2-a654-c7115ad3f677
+		summarizeBy: none
+		sourceColumn: rubro
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Clientes = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(CarpetaDatos & "clientes.csv"), [Delimiter = ",", Columns = 3, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"cod_cliente", type text}, {"cliente", type text}, {"rubro", type text}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

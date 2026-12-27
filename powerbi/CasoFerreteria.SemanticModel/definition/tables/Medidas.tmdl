@@ -1,0 +1,308 @@
+table Medidas
+	lineageTag: 3d287570-75f9-584b-9288-bd67c5f51295
+
+	/// Venta sin IVA, ya con el descuento restado.
+	measure 'Venta' = SUM ( Ventas[venta] )
+		formatString: \$ #,0
+		displayFolder: Base
+		lineageTag: 43c6483b-c462-551f-91be-523e61138061
+
+	/// Venta menos costo de la mercadería. No incluye alquiler, sueldos ni otros gastos.
+	measure 'Ganancia' = SUM ( Ventas[margen] )
+		formatString: \$ #,0
+		displayFolder: Base
+		lineageTag: 74dce6f2-d877-5f5e-b1c0-ee4b9b595c4d
+
+	measure 'Unidades' = SUM ( Ventas[cantidad] )
+		formatString: #,0
+		displayFolder: Base
+		lineageTag: d2cd7ceb-c416-5e50-930a-bba2d4a94772
+
+	/// Enero a noviembre, los mismos meses que hay en 2026.
+	measure 'Venta 2025' = CALCULATE ( [Venta], Calendario[Año] = 2025, KEEPFILTERS ( Calendario[MesNum] <= 11 ) )
+		formatString: \$ #,0
+		displayFolder: Comparación
+		lineageTag: 748b625d-4dfb-5f8a-9604-03e6ddc7f3e7
+
+	/// Enero a noviembre: los datos cierran el 30/11/2026.
+	measure 'Venta 2026' = CALCULATE ( [Venta], Calendario[Año] = 2026, KEEPFILTERS ( Calendario[MesNum] <= 11 ) )
+		formatString: \$ #,0
+		displayFolder: Comparación
+		lineageTag: cff53b23-0f81-5bdd-8c23-872c027233d5
+
+	measure 'Var venta %' = IF ( NOT ISBLANK ( [Venta 2025] ), DIVIDE ( [Venta 2026] - [Venta 2025], [Venta 2025] ) )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Comparación
+		lineageTag: 6ef3bbce-5d91-5f7c-aa64-790dde48c64e
+
+	/// Enero a noviembre, los mismos meses que hay en 2026.
+	measure 'Ganancia 2025' = CALCULATE ( [Ganancia], Calendario[Año] = 2025, KEEPFILTERS ( Calendario[MesNum] <= 11 ) )
+		formatString: \$ #,0
+		displayFolder: Comparación
+		lineageTag: cf4ba973-f55e-50ab-8256-e37cec463d8d
+
+	/// Enero a noviembre: los datos cierran el 30/11/2026.
+	measure 'Ganancia 2026' = CALCULATE ( [Ganancia], Calendario[Año] = 2026, KEEPFILTERS ( Calendario[MesNum] <= 11 ) )
+		formatString: \$ #,0
+		displayFolder: Comparación
+		lineageTag: 5ac5e98c-ac3e-546c-a99d-7ea7da284364
+
+	measure 'Var ganancia %' = IF ( NOT ISBLANK ( [Ganancia 2025] ), DIVIDE ( [Ganancia 2026] - [Ganancia 2025], [Ganancia 2025] ) )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Comparación
+		lineageTag: 5a05373c-dcb6-563a-81ea-084754014991
+
+	/// Enero a noviembre, los mismos meses que hay en 2026.
+	measure 'Unidades 2025' = CALCULATE ( [Unidades], Calendario[Año] = 2025, KEEPFILTERS ( Calendario[MesNum] <= 11 ) )
+		formatString: #,0
+		displayFolder: Comparación
+		lineageTag: 2dceccb6-3201-511b-8285-11031887a96f
+
+	/// Enero a noviembre: los datos cierran el 30/11/2026.
+	measure 'Unidades 2026' = CALCULATE ( [Unidades], Calendario[Año] = 2026, KEEPFILTERS ( Calendario[MesNum] <= 11 ) )
+		formatString: #,0
+		displayFolder: Comparación
+		lineageTag: 12ebf06a-626e-5b9a-8529-93acc5e89863
+
+	measure 'Var unidades %' = IF ( NOT ISBLANK ( [Unidades 2025] ), DIVIDE ( [Unidades 2026] - [Unidades 2025], [Unidades 2025] ) )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Comparación
+		lineageTag: e30ad5a3-a813-526e-beb2-e833e33a0d32
+
+	measure 'Var ganancia $' = [Ganancia 2026] - [Ganancia 2025]
+		formatString: +\$ #,0;-\$ #,0;\$ 0
+		displayFolder: Comparación
+		lineageTag: 6adfa7a9-60b0-5afe-8c0d-de46aba9218c
+
+	/// Ganancia por cada $ 100 vendidos.
+	measure 'De cada $ 100 quedan' = 100 * DIVIDE ( [Ganancia 2026], [Venta 2026] )
+		formatString: \$ #,0.0
+		displayFolder: Comparación
+		lineageTag: 2f99a144-d607-5c6d-9c89-e4b3f2cc26ad
+
+	measure 'De cada $ 100 quedaban en 2025' = 100 * DIVIDE ( [Ganancia 2025], [Venta 2025] )
+		formatString: \$ #,0.0
+		displayFolder: Comparación
+		lineageTag: c8cc3add-ac8d-5cbd-b313-e8af0c62c324
+
+	/// Lo que se resignó sobre el precio de lista.
+	measure 'Descuento 2026 %' = 1 - DIVIDE ( [Venta 2026], CALCULATE ( SUM ( Ventas[venta_lista] ), Calendario[Año] = 2026, KEEPFILTERS ( Calendario[MesNum] <= 11 ) ) )
+		formatString: 0.0%
+		displayFolder: Comparación
+		lineageTag: f577c189-1cb5-55fd-ab7a-eca83afcf356
+
+	/// Lo que cambió la venta por vender más o menos unidades, al precio medio de 2025.
+	measure 'Efecto unidades' = DIVIDE ( ( [Unidades 2026] - [Unidades 2025] ) * [Venta 2025], [Unidades 2025] )
+		formatString: \$ #,0
+		displayFolder: Más o más caro
+		lineageTag: 5ee647b5-650b-5c8e-aeb3-c044df82a464
+
+	/// Producto por producto: las unidades de 2026 por lo que cambió su precio medio.
+	measure 'Efecto precio' =
+			SUMX (
+			    VALUES ( Productos[cod_producto] ),
+			    IF ( [Unidades 2025] > 0, [Venta 2026] - [Unidades 2026] * DIVIDE ( [Venta 2025], [Unidades 2025] ) )
+			)
+		formatString: \$ #,0
+		displayFolder: Más o más caro
+		lineageTag: a397f5ff-e2b9-54d6-b3ca-820dc9969765
+
+	/// Lo que cambió por vender más de lo caro o de lo barato.
+	measure 'Efecto mezcla' = [Venta 2026] - [Venta 2025] - [Efecto unidades] - [Efecto precio]
+		formatString: \$ #,0
+		displayFolder: Más o más caro
+		lineageTag: 0ae48c68-3ea9-55e3-8662-9e772a9d84fa
+
+	measure 'Efecto' = SWITCH ( SELECTEDVALUE ( Efectos[Efecto] ), "Unidades", [Efecto unidades], "Mezcla", [Efecto mezcla], "Precio", [Efecto precio] )
+		formatString: \$ #,0
+		displayFolder: Más o más caro
+		lineageTag: 63a41edb-4224-56a7-804e-f285c482d0e7
+
+	/// Pintura: abril y junio sin promo, mayo con 25% de descuento.
+	measure 'Unidades promo' =
+			VAR Orden = SELECTEDVALUE ( MesesPromo[Orden] )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( Orden ),
+			        CALCULATE ( [Unidades], REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Productos ), Calendario[Año] = 2026, Calendario[MesNum] = Orden + 3, Productos[familia] = "Pintura" )
+			    )
+		formatString: #,0
+		displayFolder: La promo
+		lineageTag: 17abc60a-69e5-5049-8ea0-1dc86917a878
+
+	/// Pintura: abril y junio sin promo, mayo con 25% de descuento.
+	measure 'Venta promo' =
+			VAR Orden = SELECTEDVALUE ( MesesPromo[Orden] )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( Orden ),
+			        CALCULATE ( [Venta], REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Productos ), Calendario[Año] = 2026, Calendario[MesNum] = Orden + 3, Productos[familia] = "Pintura" )
+			    )
+		formatString: \$ #,0
+		displayFolder: La promo
+		lineageTag: a9fd5a15-9545-51f7-b636-f9cc92c1e374
+
+	/// Pintura: abril y junio sin promo, mayo con 25% de descuento.
+	measure 'Ganancia promo' =
+			VAR Orden = SELECTEDVALUE ( MesesPromo[Orden] )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( Orden ),
+			        CALCULATE ( [Ganancia], REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Productos ), Calendario[Año] = 2026, Calendario[MesNum] = Orden + 3, Productos[familia] = "Pintura" )
+			    )
+		formatString: \$ #,0
+		displayFolder: La promo
+		lineageTag: 0de7117c-f9ea-5be7-ade9-d4bf5aec6e0c
+
+	measure 'Ganancia por unidad en abril' = DIVIDE ( CALCULATE ( [Ganancia promo], MesesPromo[Orden] = 1 ), CALCULATE ( [Unidades promo], MesesPromo[Orden] = 1 ) )
+		formatString: \$ #,0
+		displayFolder: La promo
+		lineageTag: 45d43dc1-ac17-52b7-b2aa-42e4db76ab17
+
+	measure 'Ganancia por unidad en mayo' = DIVIDE ( CALCULATE ( [Ganancia promo], MesesPromo[Orden] = 2 ), CALCULATE ( [Unidades promo], MesesPromo[Orden] = 2 ) )
+		formatString: \$ #,0
+		displayFolder: La promo
+		lineageTag: 8e99e3a3-37ef-53f6-bbaa-e0b560785924
+
+	measure 'Unidades vendidas en mayo' = CALCULATE ( [Unidades promo], MesesPromo[Orden] = 2 )
+		formatString: #,0
+		displayFolder: La promo
+		lineageTag: 88893b4c-9df9-53b8-82f7-fa5e246ba1f2
+
+	/// Cuántas unidades había que vender con el descuento para ganar lo mismo que en abril.
+	measure 'Unidades que hacían falta' = ROUNDUP ( ROUND ( DIVIDE ( CALCULATE ( [Ganancia promo], MesesPromo[Orden] = 1 ), [Ganancia por unidad en mayo] ), 4 ), 0 )
+		formatString: #,0
+		displayFolder: La promo
+		lineageTag: 0777ab66-7ad3-5518-a784-7d9b9c4e969c
+
+	/// Última fecha con datos.
+	measure 'Cierre' = CALCULATE ( MAX ( Ventas[fecha] ), REMOVEFILTERS () )
+		formatString: Short Date
+		displayFolder: Clientes
+		lineageTag: edeb9b6c-acf5-5ef8-a521-6cef71cd68b0
+
+	measure 'Última compra' = CALCULATE ( MAX ( Ventas[fecha] ), Ventas[cantidad] > 0 )
+		formatString: Short Date
+		displayFolder: Clientes
+		lineageTag: a59f3abf-f55a-5116-a052-fcf4caf29ba7
+
+	/// Meses distintos con compra en los últimos 12.
+	measure 'Meses con compra' =
+			VAR Fin = [Cierre]
+			RETURN
+			    CALCULATE ( COUNTROWS ( SUMMARIZE ( Ventas, Calendario[AñoMesNum] ) ), Ventas[cantidad] > 0, Ventas[fecha] > EDATE ( Fin, -12 ) )
+		formatString: #,0
+		displayFolder: Clientes
+		lineageTag: a102667f-7e8f-5bbc-b8f1-1a044bc67f68
+
+	/// Compraron en 4 meses o más durante el último año y llevan 75 días o más sin volver.
+	measure 'Clientes en silencio' =
+			VAR Fin = [Cierre]
+			RETURN
+			    COUNTROWS (
+			        FILTER (
+			            VALUES ( Clientes[cod_cliente] ),
+			            Clientes[cod_cliente] <> "C000" && [Meses con compra] >= 4 && INT ( Fin - [Última compra] ) >= 75
+			        )
+			    )
+		formatString: #,0
+		displayFolder: Clientes
+		lineageTag: 391d2d84-a220-59af-a62b-31cbe4fab930
+
+	/// Promedio de los meses en que compró. Solo clientes en silencio.
+	measure 'Compraba por mes' =
+			VAR Fin = [Cierre]
+			RETURN
+			    SUMX (
+			        FILTER ( VALUES ( Clientes[cod_cliente] ), [Clientes en silencio] = 1 ),
+			        DIVIDE ( CALCULATE ( [Venta], Ventas[cantidad] > 0, Ventas[fecha] > EDATE ( Fin, -12 ) ), [Meses con compra] )
+			    )
+		formatString: \$ #,0
+		displayFolder: Clientes
+		lineageTag: e7e9ac7a-6bfc-57d2-b342-2dbbc7e28147
+
+	measure 'Días sin comprar' = IF ( HASONEVALUE ( Clientes[cod_cliente] ) && [Clientes en silencio] = 1, INT ( [Cierre] - [Última compra] ) )
+		formatString: #,0
+		displayFolder: Clientes
+		lineageTag: 9fb8e9a4-6d85-5f90-9267-617aa6c57214
+
+	measure 'Lo atendía' =
+			VAR Ult = [Última compra]
+			RETURN
+			    IF ( HASONEVALUE ( Clientes[cod_cliente] ) && [Clientes en silencio] = 1, CALCULATE ( MAX ( Ventas[vendedor] ), Ventas[fecha] = Ult ) )
+		displayFolder: Clientes
+		lineageTag: 78c6f492-733e-505d-9118-bf22352b445c
+
+	/// Sobre la venta a clientes con nombre.
+	measure 'Parte de la venta' = IF ( HASONEVALUE ( Clientes[cod_cliente] ) && SELECTEDVALUE ( Clientes[cod_cliente] ) <> "C000", DIVIDE ( [Venta 2026], SUMX ( FILTER ( ALL ( Clientes[cod_cliente], Clientes[cliente] ), Clientes[cod_cliente] <> "C000" ), [Venta 2026] ) ) )
+		formatString: 0.0%
+		displayFolder: Clientes
+		lineageTag: 6b544c4f-f9b5-5163-bf36-30f950613386
+
+	measure 'Venta de los 10 primeros' = IF ( HASONEVALUE ( Clientes[cod_cliente] ) && SELECTEDVALUE ( Clientes[cod_cliente] ) <> "C000" && RANKX ( FILTER ( ALL ( Clientes[cod_cliente], Clientes[cliente] ), Clientes[cod_cliente] <> "C000" ), [Venta 2026] ) <= 10, [Venta 2026] )
+		formatString: \$ #,0
+		displayFolder: Clientes
+		lineageTag: eb286659-7db1-56f5-8c0a-15d59cd22b6e
+
+	measure 'Los 10 primeros pesan' = DIVIDE ( SUMX ( TOPN ( 10, FILTER ( ALL ( Clientes[cod_cliente], Clientes[cliente] ), Clientes[cod_cliente] <> "C000" ), [Venta 2026] ), [Venta 2026] ), SUMX ( FILTER ( ALL ( Clientes[cod_cliente], Clientes[cliente] ), Clientes[cod_cliente] <> "C000" ), [Venta 2026] ) )
+		formatString: 0.0%
+		displayFolder: Clientes
+		lineageTag: 822bacfb-e62a-5698-9029-dde2fe36341b
+
+	measure 'Texto venta' = FORMAT ( [Var venta %], "+0.0%;-0.0%;0.0%" ) & " contra 2025"
+		displayFolder: Formato
+		lineageTag: d480eb3e-108a-5ca9-a06c-f93433cf9528
+
+	measure 'Color venta' = IF ( [Var venta %] < 0, "#A63A2B", "#1B6B45" )
+		displayFolder: Formato
+		lineageTag: 13ff285f-dfe0-51a6-8e65-9852fe51616f
+
+	measure 'Texto ganancia' = FORMAT ( [Var ganancia %], "+0.0%;-0.0%;0.0%" ) & " contra 2025"
+		displayFolder: Formato
+		lineageTag: 3bba390c-b238-5720-ac42-b175292ac598
+
+	measure 'Color ganancia' = IF ( [Var ganancia %] < 0, "#A63A2B", "#1B6B45" )
+		displayFolder: Formato
+		lineageTag: b36f6289-cbb8-59fe-b84b-953eedc60213
+
+	measure 'Texto unidades' = FORMAT ( [Var unidades %], "+0.0%;-0.0%;0.0%" ) & " contra 2025"
+		displayFolder: Formato
+		lineageTag: 18f8a715-f8ef-51a0-96b4-495b21748636
+
+	measure 'Color unidades' = IF ( [Var unidades %] < 0, "#A63A2B", "#1B6B45" )
+		displayFolder: Formato
+		lineageTag: 54bfaac7-0431-5118-92e5-c69b0b916638
+
+	measure 'Texto quedan' = "antes " & FORMAT ( [De cada $ 100 quedaban en 2025], "\$ 0.0" )
+		displayFolder: Formato
+		lineageTag: 3562c3be-dde9-5904-8e34-3a41c6f60950
+
+	measure 'Color quedan' = IF ( [De cada $ 100 quedan] < [De cada $ 100 quedaban en 2025], "#A63A2B", "#1B6B45" )
+		displayFolder: Formato
+		lineageTag: 564e850c-1e84-58b5-bf00-a6d7ec2038ae
+
+	measure 'Color de celda' =
+			VAR V = [Var venta %]
+			RETURN
+			    SWITCH ( TRUE (), ISBLANK ( V ), BLANK (), V <= -0.15, "#D69A90", V < 0, "#F3DCD7", V < 0.15, "#DCE5E0", V < 0.3, "#9DB3A8", "#0F3828" )
+		displayFolder: Formato
+		lineageTag: b9a6a64b-68ac-5b45-85ef-29f6b8f74c12
+
+	measure 'Color de letra' = IF ( [Var venta %] >= 0.3, "#FFFAF4", "#042315" )
+		displayFolder: Formato
+		lineageTag: abb686be-0afa-5736-8b80-ee5cf4cb5ca8
+
+	column 'Columna'
+		dataType: int64
+		isHidden
+		lineageTag: 3c5221e5-7cba-5336-9e42-9635fb03254f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [x]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Medidas = calculated
+		mode: import
+		source = ROW ( "x", 0 )
+

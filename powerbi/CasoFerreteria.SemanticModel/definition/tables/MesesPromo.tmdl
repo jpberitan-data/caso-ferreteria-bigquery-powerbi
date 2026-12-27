@@ -1,0 +1,27 @@
+table MesesPromo
+	lineageTag: 2bc40206-4e16-5ae5-9d71-1e5adb6f552b
+
+	column 'Mes'
+		dataType: string
+		lineageTag: 161b0e6f-ffb1-5e25-a951-ef31b640b5af
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Mes]
+		sortByColumn: 'Orden'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Orden'
+		dataType: int64
+		isHidden
+		lineageTag: 56cb2e90-6f8e-5d95-a352-4945bc4ce9d2
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Orden]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition MesesPromo = calculated
+		mode: import
+		source = DATATABLE ( "Mes", STRING, "Orden", INTEGER, { { "Abril, sin promo", 1 }, { "Mayo, con promo", 2 }, { "Junio, sin promo", 3 } } )
+

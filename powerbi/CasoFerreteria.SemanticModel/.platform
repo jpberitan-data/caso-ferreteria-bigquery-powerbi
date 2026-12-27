@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "CasoFerreteria"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "776d2232-1867-530d-aa10-a0cf04637043"
+  }
+}

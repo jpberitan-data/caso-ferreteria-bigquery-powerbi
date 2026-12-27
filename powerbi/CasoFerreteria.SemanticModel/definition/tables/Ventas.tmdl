@@ -1,0 +1,113 @@
+table Ventas
+	lineageTag: 0589f2ca-6d28-50c2-a84b-5766c6e581e9
+
+	column 'id_linea'
+		dataType: int64
+		isHidden
+		lineageTag: 1844e2de-68cc-5528-a016-901538a472f0
+		summarizeBy: none
+		sourceColumn: id_linea
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'nro_pedido'
+		dataType: int64
+		isHidden
+		lineageTag: dcd06d2a-0298-55a4-bf35-5a2c4df0b04b
+		summarizeBy: none
+		sourceColumn: nro_pedido
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'fecha'
+		dataType: dateTime
+		isHidden
+		formatString: Short Date
+		lineageTag: 290f02de-74a1-55d0-86bc-b5c6666bb3be
+		summarizeBy: none
+		sourceColumn: fecha
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'cod_producto'
+		dataType: string
+		isHidden
+		lineageTag: 447e0bed-7b72-590f-98e9-2d5967dbccb2
+		summarizeBy: none
+		sourceColumn: cod_producto
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'cod_cliente'
+		dataType: string
+		isHidden
+		lineageTag: fc35ea30-6c49-5f22-9afd-c42c70c479af
+		summarizeBy: none
+		sourceColumn: cod_cliente
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'vendedor'
+		dataType: string
+		lineageTag: f1e2e961-fc43-55ab-9861-90269d3fe7c2
+		summarizeBy: none
+		sourceColumn: vendedor
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'canal'
+		dataType: string
+		lineageTag: 594d6185-fc0a-53ea-a360-a53f91acd64b
+		summarizeBy: none
+		sourceColumn: canal
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'cantidad'
+		dataType: int64
+		isHidden
+		lineageTag: 9c13af3e-c436-5d82-8af6-41de898da0fa
+		summarizeBy: none
+		sourceColumn: cantidad
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'venta'
+		dataType: double
+		isHidden
+		lineageTag: ed768b7e-848a-5e25-bf1e-3fb38c62e3a6
+		summarizeBy: none
+		sourceColumn: venta
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'margen'
+		dataType: double
+		isHidden
+		lineageTag: 76eff3f4-abde-506d-aeaa-d7918156c041
+		summarizeBy: none
+		sourceColumn: margen
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'venta_lista'
+		dataType: double
+		isHidden
+		lineageTag: 93f4fab8-f42c-5ca6-9225-6aff2b25aac0
+		summarizeBy: none
+		sourceColumn: venta_lista
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Ventas = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(CarpetaDatos & "ventas.csv"), [Delimiter = ",", Columns = 11, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"id_linea", Int64.Type}, {"nro_pedido", Int64.Type}, {"fecha", type date}, {"cod_producto", type text}, {"cod_cliente", type text}, {"vendedor", type text}, {"canal", type text}, {"cantidad", Int64.Type}, {"venta", type number}, {"margen", type number}, {"venta_lista", type number}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+
