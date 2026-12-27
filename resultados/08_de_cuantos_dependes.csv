@@ -1,0 +1,11 @@
+puesto,cod_cliente,cliente,rubro,venta_2026,parte_pct,acumulado_pct
+1,C055,Electricista Olivera 055,Electricista,1206373.1,5.3,5.3
+2,C096,Comercio Umpiérrez 096,Comercio,778310.44,3.42,8.72
+3,C061,Constructora Larrosa 061,Constructora,735726.39,3.23,11.95
+4,C023,Sanitario Cabrera 023,Sanitario,534144.81,2.35,14.29
+5,C025,Pintor Cabrera 025,Pintor,522658.29,2.3,16.59
+6,C100,Electricista Giménez 100,Electricista,472172.16,2.07,18.66
+7,C053,Comercio Sosa 053,Comercio,472098,2.07,20.73
+8,C017,Sanitario Cabrera 017,Sanitario,420348.36,1.85,22.58
+9,C028,Comercio Barrios 028,Comercio,368958.93,1.62,24.2
+10,C142,Electricista Techera 142,Electricista,357372.3,1.57,25.77

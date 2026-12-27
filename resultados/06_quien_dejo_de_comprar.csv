@@ -1,0 +1,17 @@
+cod_cliente,cliente,rubro,vendedor,ultima_compra,dias_sin_comprar,meses_con_compra,compraba_por_mes
+C005,Particular Olivera 005,Particular,Martín,2026-06-22,161,7,44170.89
+C080,Pintor Núñez 080,Pintor,Martín,2026-06-22,161,7,29373.52
+C091,Constructora Techera 091,Constructora,Martín,2026-07-31,122,8,27523.72
+C137,Particular Núñez 137,Particular,Diego,2026-06-11,172,7,24207.93
+C102,Pintor Olivera 102,Pintor,Lucía,2026-06-11,172,7,21154.79
+C057,Sanitario Barrios 057,Sanitario,Diego,2026-07-11,142,8,21006.1
+C117,Particular Barrios 117,Particular,Diego,2026-08-21,101,9,18743.21
+C004,Electricista Larrosa 004,Electricista,Martín,2026-07-16,137,8,18610.47
+C114,Particular Viera 114,Particular,Lucía,2026-07-16,137,7,18378.35
+C131,Constructora Barrios 131,Constructora,Diego,2026-07-02,151,8,17675.56
+C059,Constructora Rivero 059,Constructora,Sofía,2026-05-12,202,6,15965.46
+C092,Comercio Acosta 092,Comercio,Lucía,2026-05-16,198,6,9549.26
+C094,Particular Hernández 094,Particular,Martín,2026-08-04,118,7,9382.6
+C110,Pintor Techera 110,Pintor,Martín,2026-08-17,105,6,9217.12
+C129,Pintor Giménez 129,Pintor,Lucía,2026-06-08,175,6,9163.23
+C123,Sanitario Méndez 123,Sanitario,Lucía,2026-07-24,129,7,6499.97

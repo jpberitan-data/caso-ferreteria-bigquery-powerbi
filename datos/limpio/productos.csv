@@ -1,0 +1,50 @@
+cod_producto,producto,familia
+HER-001,Taladro percutor 13 mm,Herramientas
+HER-002,Amoladora 115 mm,Herramientas
+HER-003,Atornillador a batería,Herramientas
+HER-004,Juego de llaves 12 piezas,Herramientas
+HER-005,Martillo carpintero,Herramientas
+HER-006,Nivel de aluminio 60 cm,Herramientas
+HER-007,Sierra caladora,Herramientas
+HER-008,Cinta métrica 5 m,Herramientas
+PIN-009,Látex interior 20 L,Pintura
+PIN-010,Látex exterior 20 L,Pintura
+PIN-011,Látex interior 4 L,Pintura
+PIN-012,Esmalte sintético 1 L,Pintura
+PIN-013,Fijador 4 L,Pintura
+PIN-014,Membrana líquida 20 L,Pintura
+PIN-015,Rodillo antigota,Pintura
+PIN-016,Pincel n.º 20,Pintura
+SAN-017,Grifería de cocina,Sanitaria
+SAN-018,Grifería de baño,Sanitaria
+SAN-019,Flexible 40 cm,Sanitaria
+SAN-020,Sifón doble,Sanitaria
+SAN-021,Caño de 20 mm x 4 m,Sanitaria
+SAN-022,"Llave de paso 1/2""",Sanitaria
+SAN-023,Descarga de cisterna,Sanitaria
+SAN-024,Cinta de teflón,Sanitaria
+ELE-025,Cable 2 mm x 100 m,Electricidad
+ELE-026,Llave térmica 20 A,Electricidad
+ELE-027,Disyuntor diferencial,Electricidad
+ELE-028,Lámpara LED 9 W,Electricidad
+ELE-029,Tomacorriente doble,Electricidad
+ELE-030,Portalámparas,Electricidad
+ELE-031,Alargue 5 m,Electricidad
+ELE-032,Panel LED 18 W,Electricidad
+TOR-033,Tornillos para madera x 100,Tornillería
+TOR-034,Tarugos de 8 mm x 100,Tornillería
+TOR-035,Tornillos autoperforantes x 100,Tornillería
+TOR-036,"Bulones 1/4"" x 25",Tornillería
+TOR-037,"Clavos 2"" x 1 kg",Tornillería
+TOR-038,Arandelas x 100,Tornillería
+TOR-039,Bisagras x 2,Tornillería
+TOR-040,Escuadras x 4,Tornillería
+JAR-041,Manguera 20 m,Jardín
+JAR-042,Bordeadora eléctrica,Jardín
+JAR-043,Tijera de podar,Jardín
+JAR-044,Tierra abonada 20 L,Jardín
+JAR-045,Regador 10 L,Jardín
+JAR-046,Pala de punta,Jardín
+JAR-047,Rastrillo,Jardín
+JAR-048,Aspersor,Jardín
+SIN-000,Sin identificar,Sin identificar
