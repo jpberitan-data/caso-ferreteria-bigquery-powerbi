@@ -1,0 +1,129 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "7e9faac3ff1759d4d0d0",
+  "position": {
+    "x": 216,
+    "y": 554,
+    "z": 15,
+    "width": 1028,
+    "height": 146,
+    "tabOrder": 15
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Antes de la próxima promo",
+                    "textStyle": {
+                      "fontFamily": "Roboto",
+                      "fontSize": "12pt",
+                      "color": "#C7AB6E",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Dividí lo que te deja hoy cada unidad por lo que te va a dejar con el descuento. Eso te dice por cuánto tenés que multiplicar lo que vendés.",
+                    "textStyle": {
+                      "fontFamily": "Roboto",
+                      "fontSize": "11pt",
+                      "color": "#FFFAF4"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Acá: $ 257 ÷ $ 42 = 6,1 veces. Se vendió 1,2 veces.",
+                    "textStyle": {
+                      "fontFamily": "Roboto",
+                      "fontSize": "11pt",
+                      "color": "#FFFAF4"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Antes de la próxima promo Dividí lo que te deja hoy cada unidad por lo que te va a dejar con el descuento. Eso te dice por cuánto tenés que multiplicar lo que vendés. Acá: $ 257 ÷ $ 42 = 6,1 veces. Se vendió 1,2 veces.'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

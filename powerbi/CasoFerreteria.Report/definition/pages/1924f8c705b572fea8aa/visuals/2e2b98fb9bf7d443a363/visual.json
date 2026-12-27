@@ -1,0 +1,141 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "2e2b98fb9bf7d443a363",
+  "position": {
+    "x": 868,
+    "y": 498,
+    "z": 23,
+    "width": 380,
+    "height": 200,
+    "tabOrder": 23
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Qué dicen los números",
+                    "textStyle": {
+                      "fontFamily": "Roboto",
+                      "fontSize": "12pt",
+                      "color": "#C7AB6E",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Salieron 10,4% menos unidades. La venta subió 2,6% porque los precios sumaron $ 3,9 millones.",
+                    "textStyle": {
+                      "fontFamily": "Roboto",
+                      "fontSize": "11pt",
+                      "color": "#FFFAF4"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "De cada $ 100 vendidos quedan $ 26,9; antes quedaban $ 28,8. Por eso la ganancia bajó 4,2%.",
+                    "textStyle": {
+                      "fontFamily": "Roboto",
+                      "fontSize": "11pt",
+                      "color": "#FFFAF4"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "(Total, sin filtros.)",
+                    "textStyle": {
+                      "fontFamily": "Roboto",
+                      "fontSize": "11pt",
+                      "color": "#FFFAF4"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Qué dicen los números Salieron 10,4% menos unidades. La venta subió 2,6% porque los precios sumaron $ 3,9 millones. De cada $ 100 vendidos quedan $ 26,9; antes quedaban $ 28,8. Por eso la ganancia bajó 4,2%. (Total, sin filtros.)'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

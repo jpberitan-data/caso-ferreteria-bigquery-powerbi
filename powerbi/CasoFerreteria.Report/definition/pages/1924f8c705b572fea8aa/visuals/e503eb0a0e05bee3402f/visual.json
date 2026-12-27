@@ -1,0 +1,167 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "e503eb0a0e05bee3402f",
+  "position": {
+    "x": 204,
+    "y": 492,
+    "z": 22,
+    "width": 640,
+    "height": 212,
+    "tabOrder": 22
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Productos"
+                    }
+                  },
+                  "Property": "familia"
+                }
+              },
+              "queryRef": "Productos.familia",
+              "nativeQueryRef": "familia",
+              "displayName": "Familia"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Venta 2026"
+                }
+              },
+              "queryRef": "Medidas.Venta 2026",
+              "nativeQueryRef": "Venta 2026",
+              "displayName": "Venta"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Var venta %"
+                }
+              },
+              "queryRef": "Medidas.Var venta %",
+              "nativeQueryRef": "Var venta %",
+              "displayName": "Contra 2025"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Ganancia 2026"
+                }
+              },
+              "queryRef": "Medidas.Ganancia 2026",
+              "nativeQueryRef": "Ganancia 2026",
+              "displayName": "Ganancia"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "De cada $ 100 quedan"
+                }
+              },
+              "queryRef": "Medidas.De cada $ 100 quedan",
+              "nativeQueryRef": "De cada $ 100 quedan",
+              "displayName": "De cada $ 100 quedan"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "De cada $ 100 quedaban en 2025"
+                }
+              },
+              "queryRef": "Medidas.De cada $ 100 quedaban en 2025",
+              "nativeQueryRef": "De cada $ 100 quedaban en 2025",
+              "displayName": "En 2025"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Medidas"
+                  }
+                },
+                "Property": "Venta 2026"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "visualContainerObjects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Qué vende y qué deja cada familia'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Qué vende y qué deja cada familia'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
