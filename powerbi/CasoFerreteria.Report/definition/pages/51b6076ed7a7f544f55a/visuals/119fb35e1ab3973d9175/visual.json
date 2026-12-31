@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "119fb35e1ab3973d9175",
   "position": {
     "x": 198,
@@ -21,7 +21,7 @@
                   {
                     "value": "Pintura con 25% de descuento en mayo de 2026, contra el mes anterior y el siguiente",
                     "textStyle": {
-                      "fontFamily": "Roboto",
+                      "fontFamily": "Roboto, 'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif",
                       "fontSize": "10pt",
                       "color": "#4F5E55"
                     }

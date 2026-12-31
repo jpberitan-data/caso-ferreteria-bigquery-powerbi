@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "5bbe63c060096e86fe17",
   "position": {
     "x": 204.0,
@@ -79,7 +79,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Unidades que hacían falta para no perder'"
+                  "Value": "'Hacían falta para no perder'"
                 }
               }
             }
@@ -99,7 +99,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Unidades que hacían falta para no perder'"
+                  "Value": "'Hacían falta para no perder'"
                 }
               }
             }

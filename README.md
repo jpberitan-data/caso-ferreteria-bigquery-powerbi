@@ -56,7 +56,7 @@ Nada se borra en silencio: cada fila descartada queda con su motivo.
 Los dos tienen las mismas cinco páginas: Resumen, Vendedores, Productos, La promo y Clientes.
 
 - **En el navegador:** bajá [`tablero/index.html`](tablero/index.html) y abrilo con doble clic. Es un solo archivo, con filtros, y anda en el celular.
-- **En Power BI:** [`powerbi/CasoFerreteria.pbip`](powerbi), con 47 medidas DAX. Cómo abrirlo está en la [guía](GUIA.md).
+- **En Power BI:** [`powerbi/CasoFerreteria.pbip`](powerbi), con 48 medidas DAX. Cómo abrirlo está en la [guía](GUIA.md).
 
 ![Tablero: vendedores](capturas/tablero-vendedores.png)
 

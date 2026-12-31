@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "49cb3dddd422fee70769",
   "position": {
     "x": 198,
@@ -21,7 +21,7 @@
                   {
                     "value": "Compraron en 4 meses o más durante el último año y llevan 75 días o más sin volver. Cierre: 30/11/2026",
                     "textStyle": {
-                      "fontFamily": "Roboto",
+                      "fontFamily": "Roboto, 'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif",
                       "fontSize": "10pt",
                       "color": "#4F5E55"
                     }

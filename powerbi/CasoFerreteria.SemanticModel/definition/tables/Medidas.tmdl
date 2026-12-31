@@ -118,6 +118,12 @@ table Medidas
 		displayFolder: Más o más caro
 		lineageTag: 63a41edb-4224-56a7-804e-f285c482d0e7
 
+	/// Dónde empieza el eje de la cascada: deja lugar abajo para el número de la barra que baja.
+	measure 'Piso de la cascada' = MIN ( 0, MIN ( [Efecto unidades], [Efecto unidades] + [Efecto mezcla] ) ) * 1.35
+		formatString: \$ #,0
+		displayFolder: Formato
+		lineageTag: 5ade6722-6b28-5866-ae8e-8c9ad3b1a85b
+
 	/// Pintura: abril y junio sin promo, mayo con 25% de descuento.
 	measure 'Unidades promo' =
 			VAR Orden = SELECTEDVALUE ( MesesPromo[Orden] )

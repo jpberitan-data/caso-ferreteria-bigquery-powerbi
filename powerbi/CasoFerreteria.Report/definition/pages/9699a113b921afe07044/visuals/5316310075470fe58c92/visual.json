@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "5316310075470fe58c92",
   "position": {
     "x": 204,
-    "y": 556,
+    "y": 524,
     "z": 14,
     "width": 1052,
-    "height": 148,
+    "height": 180,
     "tabOrder": 14
   },
   "visual": {
@@ -140,6 +140,21 @@
         ],
         "isDefaultSort": true
       }
+    },
+    "objects": {
+      "grid": [
+        {
+          "properties": {
+            "rowPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
+      ]
     },
     "visualContainerObjects": {
       "general": [

@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "280c5fafea4e6c9772ac",
   "position": {
     "x": 198,
-    "y": 6,
+    "y": 2,
     "z": 1,
     "width": 1060,
-    "height": 44,
+    "height": 48,
     "tabOrder": 1
   },
   "visual": {
@@ -21,7 +21,7 @@
                   {
                     "value": "16 clientes que compraban seguido dejaron de comprar",
                     "textStyle": {
-                      "fontFamily": "Roboto",
+                      "fontFamily": "Roboto, 'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif",
                       "fontSize": "20pt",
                       "color": "#042315",
                       "fontWeight": "bold"
@@ -94,6 +94,26 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
                 }
               }
             }

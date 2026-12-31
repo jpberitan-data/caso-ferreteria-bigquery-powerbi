@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "2e2b98fb9bf7d443a363",
   "position": {
     "x": 868,
@@ -21,7 +21,7 @@
                   {
                     "value": "Qué dicen los números",
                     "textStyle": {
-                      "fontFamily": "Roboto",
+                      "fontFamily": "Roboto, 'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif",
                       "fontSize": "12pt",
                       "color": "#C7AB6E",
                       "fontWeight": "bold"
@@ -34,7 +34,7 @@
                   {
                     "value": "Salieron 10,4% menos unidades. La venta subió 2,6% porque los precios sumaron $ 3,9 millones.",
                     "textStyle": {
-                      "fontFamily": "Roboto",
+                      "fontFamily": "Roboto, 'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif",
                       "fontSize": "11pt",
                       "color": "#FFFAF4"
                     }
@@ -46,7 +46,7 @@
                   {
                     "value": "De cada $ 100 vendidos quedan $ 26,9; antes quedaban $ 28,8. Por eso la ganancia bajó 4,2%.",
                     "textStyle": {
-                      "fontFamily": "Roboto",
+                      "fontFamily": "Roboto, 'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif",
                       "fontSize": "11pt",
                       "color": "#FFFAF4"
                     }
@@ -58,7 +58,7 @@
                   {
                     "value": "(Total, sin filtros.)",
                     "textStyle": {
-                      "fontFamily": "Roboto",
+                      "fontFamily": "Roboto, 'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif",
                       "fontSize": "11pt",
                       "color": "#FFFAF4"
                     }

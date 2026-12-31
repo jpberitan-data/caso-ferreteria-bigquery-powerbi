@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "c15b2410b9ceb0fce33f",
   "position": {
     "x": 198,
@@ -21,7 +21,7 @@
                   {
                     "value": "Enero a noviembre de 2026 contra los mismos meses de 2025. El título describe el total, sin filtros",
                     "textStyle": {
-                      "fontFamily": "Roboto",
+                      "fontFamily": "Roboto, 'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif",
                       "fontSize": "10pt",
                       "color": "#4F5E55"
                     }

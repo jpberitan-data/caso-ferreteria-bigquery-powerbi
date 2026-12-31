@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "7e9faac3ff1759d4d0d0",
   "position": {
     "x": 216,
@@ -21,7 +21,7 @@
                   {
                     "value": "Antes de la próxima promo",
                     "textStyle": {
-                      "fontFamily": "Roboto",
+                      "fontFamily": "Roboto, 'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif",
                       "fontSize": "12pt",
                       "color": "#C7AB6E",
                       "fontWeight": "bold"
@@ -34,7 +34,7 @@
                   {
                     "value": "Dividí lo que te deja hoy cada unidad por lo que te va a dejar con el descuento. Eso te dice por cuánto tenés que multiplicar lo que vendés.",
                     "textStyle": {
-                      "fontFamily": "Roboto",
+                      "fontFamily": "Roboto, 'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif",
                       "fontSize": "11pt",
                       "color": "#FFFAF4"
                     }
@@ -46,7 +46,7 @@
                   {
                     "value": "Acá: $ 257 ÷ $ 42 = 6,1 veces. Se vendió 1,2 veces.",
                     "textStyle": {
-                      "fontFamily": "Roboto",
+                      "fontFamily": "Roboto, 'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif",
                       "fontSize": "11pt",
                       "color": "#FFFAF4"
                     }
