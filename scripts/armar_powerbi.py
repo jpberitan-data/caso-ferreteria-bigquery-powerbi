@@ -264,14 +264,14 @@ MEDIO = (AN - 3 * 12) / 4
 p = 'resumen'; filtros(p, [MES, VEN, FAM, CAN])
 for i, (t, md, b) in enumerate([('Venta', 'Venta 2026', 'venta'), ('Ganancia', 'Ganancia 2026', 'ganancia'), ('De cada $ 100 quedan', 'De cada $ 100 quedan', 'quedan'), ('Unidades', 'Unidades 2026', 'unidades')]):
     tarjeta(p, f'k{i}', X + i * (MEDIO + 12), 156, MEDIO, t, md, b)
-vis(p, 'meses', 'lineChart', X, 268, 640, 212, roles={"Category": [FC('Calendario', 'Mes')], "Y": [(FM('Venta 2026'), '2026'), (FM('Venta 2025'), '2025')]}, title='Venta de cada mes', sort=(FC('Calendario', 'Mes'), 'Ascending'),
+vis(p, 'meses', 'lineChart', X, 268, 640, 184, roles={"Category": [FC('Calendario', 'Mes')], "Y": [(FM('Venta 2026'), '2026'), (FM('Venta 2025'), '2025')]}, title='Venta de cada mes', sort=(FC('Calendario', 'Mes'), 'Ascending'),
     obj={"dataPoint": [color('Venta 2026', '#0F3828'), color('Venta 2025', '#C7AB6E')], "lineStyles": P(strokeWidth=L('3D'), showMarker=SI)})
-vis(p, 'efectos', 'waterfallChart', X + 652, 268, 400, 212, roles={"Category": [FC('Efectos', 'Efecto')], "Y": [FM('Efecto')]}, title='¿Vendió más, o vendió más caro?', sort=(FC('Efectos', 'Efecto'), 'Ascending'),
+vis(p, 'efectos', 'waterfallChart', X + 652, 268, 400, 184, roles={"Category": [FC('Efectos', 'Efecto')], "Y": [FM('Efecto')]}, title='¿Vendió más, o vendió más caro?', sort=(FC('Efectos', 'Efecto'), 'Ascending'),
     obj={"sentimentColors": P(increaseFill=C('#0F3828'), decreaseFill=C('#A63A2B'), totalFill=C('#C7AB6E')), "labels": P(show=SI), "categoryAxis": P(showAxisTitle=NO), "valueAxis": P(show=NO, start={"expr": FM('Piso de la cascada')})})
-vis(p, 'familias', 'tableEx', X, 492, 640, 212, roles={"Values": [(FC('Productos', 'familia'), 'Familia'), (FM('Venta 2026'), 'Venta'), (FM('Var venta %'), 'Contra 2025'), (FM('Ganancia 2026'), 'Ganancia'), (FM('De cada $ 100 quedan'), 'De cada $ 100 quedan'), (FM('De cada $ 100 quedaban en 2025'), 'En 2025')]}, title='Qué vende y qué deja cada familia', sort=(FM('Venta 2026'), 'Descending'), obj={"grid": P(rowPadding=L('1D'))})   # las 7 familias y el total sin barra vertical
+vis(p, 'familias', 'tableEx', X, 464, 640, 240, roles={"Values": [(FC('Productos', 'familia'), 'Familia'), (FM('Venta 2026'), 'Venta'), (FM('Var venta %'), 'Contra 2025'), (FM('Ganancia 2026'), 'Ganancia'), (FM('De cada $ 100 quedan'), 'De cada $ 100 quedan'), (FM('De cada $ 100 quedaban en 2025'), 'En 2025')]}, title='Qué vende y qué deja cada familia', sort=(FM('Venta 2026'), 'Descending'), obj={"grid": P(rowPadding=L('1D'))})   # las 7 familias y el total sin barra vertical
 H = lambda t: [(t, '12pt', '#C7AB6E', True)]
 N = lambda t: [(t, '11pt', '#FFFAF4', False)]
-texto(p, 'dice', X + 664, 498, 380, 200, [H('Qué dicen los números'), N('Salieron 10,4% menos unidades. La venta subió 2,6% porque los precios sumaron $ 3,9 millones.'), N('De cada $ 100 vendidos quedan $ 26,9; antes quedaban $ 28,8. Por eso la ganancia bajó 4,2%.'), N('(Total, sin filtros.)')])
+texto(p, 'dice', X + 664, 470, 380, 228, [H('Qué dicen los números'), N('Salieron 10,4% menos unidades. La venta subió 2,6% porque los precios sumaron $ 3,9 millones.'), N('De cada $ 100 vendidos quedan $ 26,9; antes quedaban $ 28,8. Por eso la ganancia bajó 4,2%.'), N('(Total, sin filtros.)')])
 
 p = 'vendedores'; filtros(p, [MES, FAM, CAN])
 vis(p, 'barras', 'clusteredBarChart', X, 156, 520, 172, roles={"Category": [(FC('Ventas', 'vendedor'), 'Vendedor')], "Y": [(FM('Venta 2026'), '2026'), (FM('Venta 2025'), '2025')]}, title='Venta por vendedor', sort=(FM('Venta 2026'), 'Descending'), obj={"dataPoint": [color('Venta 2026', '#0F3828'), color('Venta 2025', '#C7AB6E')], "labels": P(show=SI), "valueAxis": P(show=NO), "categoryAxis": P(showAxisTitle=NO)})
@@ -307,7 +307,7 @@ def letra(peso, tam):
     f.set_variation_by_axes([peso if b'eight' in a['name'] else 100 for a in f.get_variation_axes()]); return f
 
 
-OSC = {'resumen': (X + 652, 492, 400, 212), 'promo': (X, 548, AN, 156)}
+OSC = {'resumen': (X + 652, 464, 400, 240), 'promo': (X, 548, AN, 156)}
 for pid, nom, _ in PAG:
     im = Image.new('RGB', (2560, 1440), '#FFFAF4'); d = ImageDraw.Draw(im)
     ini, med, fin = (29, 53, 39), (12, 42, 27), (4, 35, 21)
